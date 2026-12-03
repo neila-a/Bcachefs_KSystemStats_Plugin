@@ -20,8 +20,11 @@
                 pkgs = import nixpkgs {
                     inherit system;
                 };
-                # 用于在 postInstall 中引用源码树（Nix 求值期即可确定其 store 路径）
-                srcPath = ./.;
+                bcachefs-tools = pkgs.fetchgit {
+                    url = "https://gh-proxy.org/https://github.com/koverstreet/bcachefs-tools.git";
+                    rev = "1098e5d778ef5c0be68f4350aa1c032a88668723";
+                    hash = "sha256-H8uzTohV30NU1wYhr/WXN76g1zDqGEzRE5QZcmcM7Jc=";
+                };
                 buildInputs = with pkgs.kdePackages; [
                     qtbase
                     kcoreaddons
@@ -33,7 +36,7 @@
                     bcachefs_ksystemstats_plugin = pkgs.stdenv.mkDerivation {
                         pname = "bcachefs_ksystemstats_plugin";
                         version = "0.1.0";
-                        src = srcPath;
+                        src = ./.;
 
                         nativeBuildInputs = with pkgs; [
                             cmake
@@ -46,6 +49,7 @@
                         cmakeFlags = [
                             "-DCMAKE_BUILD_TYPE=Release"
                             "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
+                            "-DBCACHEFS_TOOLS_DIR=${bcachefs-tools}"
                         ];
 
                         meta = {
@@ -65,6 +69,9 @@
                         kdePackages.kde-dev-scripts
                     ] ++ buildInputs;
 
+                    shellHook = ''
+                        export BCACHEFS_TOOLS_DIR=${bcachefs-tools}
+                    '';
                     inputsFrom = [ self.packages.${system}.default ];
                 };
             }
