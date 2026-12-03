@@ -16,10 +16,13 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# 本插件不使用 C++ 模块；关闭 GCC 16 的模块依赖扫描，避免含非 ASCII 路径的 #include 在扫描阶段失败。
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 find_package(Qt6 REQUIRED COMPONENTS Core)
 qt_standard_project_setup(REQUIRES 6.10)
 find_package(KF6CoreAddons REQUIRED)
+find_package(KSysGuard REQUIRED)
 
 # kcoreaddons_add_plugin 需要 CMAKE_LIBRARY_OUTPUT_DIRECTORY（通常由
 # KDECMakeSettings 设置），此处显式指定以满足宏的要求。

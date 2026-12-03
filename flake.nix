@@ -22,9 +22,10 @@
                 };
                 # 用于在 postInstall 中引用源码树（Nix 求值期即可确定其 store 路径）
                 srcPath = ./.;
-                buildInputs = with pkgs; [
-                    kdePackages.qtbase
-                    kdePackages.kcoreaddons
+                buildInputs = with pkgs.kdePackages; [
+                    qtbase
+                    kcoreaddons
+                    ksystemstats
                 ];
             in
             {

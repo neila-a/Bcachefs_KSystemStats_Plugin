@@ -1,0 +1,3 @@
+[submodule "bcachefs-tools"]
+	path = lib/bcachefs-tools
+	url = https://gh-proxy.org/https://github.com/koverstreet/bcachefs-tools.git
