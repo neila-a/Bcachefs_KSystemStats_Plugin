@@ -1,70 +1,41 @@
-#include <mntent.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <sys/ioctl.h>
-#include <unistd.h>
-
+#include <cerrno>
 #include <cstring>
+#include <fcntl.h>
 
 #include <QDebug>
-#include <QDir>
 #include <QFile>
 #include <QHash>
-#include <QUuid>
+#include <QString>
 
-#include "bcachefs_ioctl_bridge.h"
-
-int getPathLength(const QString& path) {
-    return path.split(QDir::separator()).length();
-}
+#include "fs_usage.h"
+#include "mount_table.h"
+#include "scoped_fd.h"
 
 int main() {
-    mntent* currentMntent;
-    FILE* mountfile = setmntent("/proc/mounts", "r");
-    if (!mountfile) return ENOENT;
+    MountTable mounts;
+    if (!mounts.isValid())
+        return ENOENT;
 
-    QHash<
-        QString, // 设备
-        QString // 挂载点
-    > bcachefsMounts;
-    while (currentMntent = getmntent(mountfile))
-        if (strcmp(currentMntent->mnt_type, "bcachefs") == 0) {
-            const QString device = currentMntent->mnt_fsname;
-            const QString thisMountpoint = currentMntent->mnt_dir;
-            if (bcachefsMounts.contains(device)) {
-                // 一个设备挂载到了两个挂载点
-                // 主要用于处理 /nix/store
-
-                const QString thatMountpoint = bcachefsMounts[device];
-                if (getPathLength(thatMountpoint) > getPathLength(thisMountpoint))
-                    // 总是记录更靠近根的挂载点
-                    bcachefsMounts[device] = thisMountpoint;
-            } else
-                bcachefsMounts[device] = thisMountpoint;
-        }
-
-    endmntent(mountfile);
-    qDebug() << bcachefsMounts.values();
-
-
-    for (const QString &mountpoint : bcachefsMounts.values()) {
+    const QHash<QString, QString> bcachefsMounts = mounts.bcachefsMounts();
+    for (const QString& mountpoint : bcachefsMounts.values()) {
         const QByteArray path = QFile::encodeName(mountpoint);
-        const int fd = open(path.constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-        if (fd < 0) {
-            qWarning() << "open" << mountpoint << "failed:" << strerror(errno);
+        ScopedFd fd(open(path.constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+        if (!fd.isValid()) {
+            qWarning() << "open" << mountpoint << "failed:" << std::strerror(errno);
             continue;
         }
 
-        unsigned char uuid[BCACHEFS_IOCTL_BRIDGE_UUID_SIZE] = {};
-        if (bcachefs_ioctl_query_uuid(fd, uuid) < 0) {
-            qWarning() << "BCH_IOCTL_QUERY_UUID on" << mountpoint
-                       << "failed:" << strerror(errno);
-        } else {
-            const QByteArray uuidBytes(reinterpret_cast<const char *>(uuid), sizeof(uuid));
-            qDebug() << mountpoint << "UUID:" << QUuid::fromRfc4122(uuidBytes).toString();
+        FsUsage usage;
+        const auto result = usage.query(fd.get());
+        if (!result) {
+            qWarning() << "query" << mountpoint << "failed:"
+                << std::strerror(-result.error());
+            continue;
         }
 
-        close(fd);
+        QDebug debug = qDebug();
+        debug.nospace();
+        debug << "Mountpoint: " << mountpoint << '\n' << usage;
     }
 
     return 0;

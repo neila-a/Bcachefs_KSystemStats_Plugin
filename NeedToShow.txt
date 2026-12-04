@@ -1,0 +1,37 @@
+Size:             1.14T  
+Used:              609G  
+Free:              550G  497G
+
+cached:    26.1G  
+
+Pending_reconcile:  data  
+target:             495M  
+
+
+fast.br(device_1):  sda2   35%
+                      data  fragmented  
+  free:              65.9G               
+  journal:            886M                 
+  btree:             3.93G          4.56G  
+  user:               495M           168M  
+  cached:            26.1G          4.35G            
+  need_discard:      4.43G                 
+  capacity:           111G    
+
+
+slow.barracuda(device_0):  sdc1      62%
+                             data    fragmented  
+  free:                      348G               
+  journal:                  4.58G                
+  user:                      569G         8.79G             
+  need_discard:             1.56G               
+  capacity:                  932G   
+
+
+slow.colorfire(device_3):  sdb1     16%
+                             data    fragmented  
+  free:                      194G                
+  journal:                  1.83G                   
+  user:                     35.7G          2.50G          
+  need_discard:              933M                  
+  capacity:                  234G    
