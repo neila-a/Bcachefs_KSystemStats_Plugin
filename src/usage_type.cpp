@@ -1,6 +1,7 @@
 module;
 
 #include <cstdint>
+#include <QDebug>
 
 export module UsageType;
 
@@ -21,6 +22,13 @@ public:
 
     [[nodiscard]] uint64_t data() const { return m_data; }
     [[nodiscard]] uint64_t fragmented() const { return m_fragmented; }
+
+    friend QDebug& operator<<(QDebug& debug, const UsageType& usage) {
+        QDebugStateSaver saver(debug);
+        debug.nospace() << "data=" << static_cast<qulonglong>(usage.data())
+            << " fragmented=" << static_cast<qulonglong>(usage.fragmented());
+        return debug;
+    }
 
 private:
     uint64_t m_data = 0;

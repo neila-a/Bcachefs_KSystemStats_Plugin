@@ -7,9 +7,9 @@
 #include <QHash>
 #include <QString>
 
-#include "fs_usage.h"
-#include "mount_table.h"
-#include "scoped_fd.h"
+import FsUsage;
+import MountTable;
+import ScopedFd;
 
 int main() {
     MountTable mounts;
