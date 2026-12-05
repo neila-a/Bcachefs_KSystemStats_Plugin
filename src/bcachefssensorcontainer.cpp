@@ -96,7 +96,7 @@ void BcachefsSensorContainer::refresh() {
                 DeviceSensors device;
                 device.index = info.index;
                 device.object = new DeviceSensorObject(
-                    volume.object->id() + QStringLiteral("_device_") +
+                    volume.object->id() + QStringLiteral("/device_") +
                         QString::number(info.index),
                     info.index, this);
                 deviceIt = volume.devices.insert(info.index, device);

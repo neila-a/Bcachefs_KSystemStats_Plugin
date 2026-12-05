@@ -15,11 +15,11 @@ module;
 export module VolumeSensorObject;
 
 import FsUsage;
-import SensorPropertyHelpers;
+import SensorObjectWithHelpers;
 
 using namespace KSysGuard;
 
-export class VolumeSensorObject : public SensorObject {
+export class VolumeSensorObject : public SensorObjectWithHelpers {
   public:
     explicit VolumeSensorObject(const QString& mountpoint,
                                 SensorContainer* parent);
@@ -34,29 +34,28 @@ export class VolumeSensorObject : public SensorObject {
 
 VolumeSensorObject::VolumeSensorObject(const QString& mountpoint,
                                        SensorContainer* parent)
-    : SensorObject(idForMountpoint(mountpoint), mountpoint, parent) {
-    SensorProperty* size = addBytesProperty(
-        this, m_fields, QStringLiteral("size"), i18n("Size"));
-    SensorProperty* used = addBytesProperty(this, m_fields,
-                                            QStringLiteral("used"),
-                                            i18n("Used"), size);
-    addPercentageProperty(this, m_fields, QStringLiteral("usedPercent"),
+    : SensorObjectWithHelpers(idForMountpoint(mountpoint), mountpoint, parent) {
+    SensorProperty* size =
+        addBytesProperty(m_fields, QStringLiteral("size"), i18n("Size"));
+    SensorProperty* used =
+        addBytesProperty(m_fields, QStringLiteral("used"), i18n("Used"), size);
+    addPercentageProperty(m_fields, QStringLiteral("usedPercent"),
                           i18n("Used Percentage"), used);
-    SensorProperty* free = addBytesProperty(
-        this, m_fields, QStringLiteral("free"), i18n("Free"), size);
-    addPercentageProperty(this, m_fields, QStringLiteral("freePercent"),
+    SensorProperty* free =
+        addBytesProperty(m_fields, QStringLiteral("free"), i18n("Free"), size);
+    addPercentageProperty(m_fields, QStringLiteral("freePercent"),
                           i18n("Free Percentage"), free);
-    SensorProperty* cached =
-        addBytesProperty(this, m_fields, QStringLiteral("cached"),
-                         i18n("Cached"), size);
-    addPercentageProperty(this, m_fields, QStringLiteral("cachedPercent"),
+    SensorProperty* cached = addBytesProperty(
+        m_fields, QStringLiteral("cached"), i18n("Cached"), size);
+    addPercentageProperty(m_fields, QStringLiteral("cachedPercent"),
                           i18n("Cached Percentage"), cached);
     SensorProperty* pending =
-        addBytesProperty(this, m_fields, QStringLiteral("pendingReconcile"),
+        addBytesProperty(m_fields, QStringLiteral("pendingReconcile"),
                          i18n("Pending reconcile"), size);
-    addPercentageProperty(this, m_fields,
-                          QStringLiteral("pendingReconcilePercent"),
+    addPercentageProperty(m_fields, QStringLiteral("pendingReconcilePercent"),
                           i18n("Pending reconcile Percentage"), pending);
+
+    setSensorPrefixes(mountpoint);
 }
 
 void VolumeSensorObject::update(const FsUsage& usage) {

@@ -63,8 +63,8 @@ msgid "Need discard"
 msgstr "待丢弃"
 
 #: devicesensorobject.cpp:72
-msgid "%1 (device_%2)"
-msgstr "%1（设备_%2）"
+msgid "%1 (device %2)"
+msgstr "%1（设备 %2）"
 
 #: deviceusage.cpp:83
 msgid "(no label)"

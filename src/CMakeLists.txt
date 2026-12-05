@@ -15,10 +15,10 @@ target_sources(bcachefs_ksystemstats_plugin PRIVATE FILE_SET CXX_MODULES FILES
     mounttable.cpp
     scopedfd.cpp
     bufferresult.cpp
-    sensorpropertyhelpers.cpp
     volumesensorobject.cpp
     devicesensorobject.cpp
     bcachefssensorcontainer.cpp
+    sensorobjectwithhelpers.cpp
 )
 target_compile_definitions(bcachefs_ksystemstats_plugin PRIVATE
     TRANSLATION_DOMAIN="${PROJECT_NAME}"

@@ -67,7 +67,7 @@ msgid "Need discard"
 msgstr ""
 
 #: devicesensorobject.cpp:72
-msgid "%1 (device_%2)"
+msgid "%1 (device %2)"
 msgstr ""
 
 #: deviceusage.cpp:83
