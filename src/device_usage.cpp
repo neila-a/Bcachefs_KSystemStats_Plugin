@@ -9,7 +9,6 @@ module;
 #include "buffer_result.h"
 #include <cstdint>
 #include <expected>
-#include <QDebug>
 #include <QString>
 
 export module DeviceUsage;
@@ -112,20 +111,17 @@ public:
         return out;
     }
 
-    friend QDebug& operator<<(QDebug& debug, const DeviceUsage& device) {
-        QDebugStateSaver saver(debug);
-        debug.nospace()
-            << device.m_label << " (device_" << device.m_index << "): "
-            << device.m_dev << ' ' << device.m_usePercent << "%\n"
-            << "\tfree: " << device.m_free << '\n'
-            << "\tjournal: " << device.m_journal << '\n'
-            << "\tbtree: " << device.m_btree << '\n'
-            << "\tuser: " << device.m_user << '\n'
-            << "\tcached: " << device.m_cached << '\n'
-            << "\tneed_discard: " << device.m_needDiscard << '\n'
-            << "\tcapacity: data=" << static_cast<qulonglong>(device.m_capacity);
-        return debug;
-    }
+    [[nodiscard]] const QString& label() const { return m_label; }
+    [[nodiscard]] const QString& dev() const { return m_dev; }
+    [[nodiscard]] uint64_t index() const { return m_index; }
+    [[nodiscard]] uint32_t usePercent() const { return m_usePercent; }
+    [[nodiscard]] uint64_t capacity() const { return m_capacity; }
+    [[nodiscard]] const UsageType& free() const { return m_free; }
+    [[nodiscard]] const UsageType& journal() const { return m_journal; }
+    [[nodiscard]] const UsageType& btree() const { return m_btree; }
+    [[nodiscard]] const UsageType& user() const { return m_user; }
+    [[nodiscard]] const UsageType& cached() const { return m_cached; }
+    [[nodiscard]] const UsageType& needDiscard() const { return m_needDiscard; }
 
 private:
     QString m_label;

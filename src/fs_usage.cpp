@@ -12,7 +12,6 @@ module;
 #include <cstdint>
 #include <expected>
 #include <vector>
-#include <QDebug>
 
 export module FsUsage;
 import DeviceUsage;
@@ -89,20 +88,12 @@ public:
         return {};
     }
 
-    friend QDebug& operator<<(QDebug& debug, const FsUsage& usage) {
-        QDebugStateSaver saver(debug);
-        debug.nospace()
-            << "  Size: " << static_cast<qulonglong>(usage.m_size) << '\n'
-            << "  Used: " << static_cast<qulonglong>(usage.m_used) << '\n'
-            << "  Free: " << static_cast<qulonglong>(usage.m_free) << '\n'
-            << "  cached: " << static_cast<qulonglong>(usage.m_cached) << '\n'
-            << "  Pending_reconcile: "
-            << static_cast<qulonglong>(usage.m_pendingReconcile);
-
-        for (const DeviceUsage& device : usage.m_devices)
-            debug << '\n' << device;
-        return debug;
-    }
+    [[nodiscard]] uint64_t size() const { return m_size; }
+    [[nodiscard]] uint64_t used() const { return m_used; }
+    [[nodiscard]] uint64_t free() const { return m_free; }
+    [[nodiscard]] uint64_t cached() const { return m_cached; }
+    [[nodiscard]] uint64_t pendingReconcile() const { return m_pendingReconcile; }
+    [[nodiscard]] const std::vector<DeviceUsage>& devices() const { return m_devices; }
 
 private:
     std::expected<void, int> queryAccountingTotals(int fd) {

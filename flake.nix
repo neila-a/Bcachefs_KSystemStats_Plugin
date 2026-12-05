@@ -36,7 +36,18 @@
                     bcachefs_ksystemstats_plugin = pkgs.clangStdenv.mkDerivation {
                         pname = "bcachefs_ksystemstats_plugin";
                         version = "0.1.0";
-                        src = ./.;
+                        src = pkgs.lib.cleanSourceWith {
+                          src = ./.;
+                          filter = path: type:
+                            let
+                              name = builtins.baseNameOf path;
+                            in
+                            ! (
+                              type == "directory"
+                              && (name == ".git" || name == "build" || name == ".cache" || name == ".direnv" || name == ".codebuddy")
+                            )
+                            && ! (type == "symlink" && name == "result");
+                        };
 
                         nativeBuildInputs = with pkgs; [
                             cmake
