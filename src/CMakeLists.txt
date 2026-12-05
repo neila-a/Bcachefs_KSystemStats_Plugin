@@ -9,16 +9,16 @@ kcoreaddons_add_plugin(bcachefs_ksystemstats_plugin
     INSTALL_NAMESPACE ksystemstats
 )
 target_sources(bcachefs_ksystemstats_plugin PRIVATE FILE_SET CXX_MODULES FILES
-    usage_type.cpp
-    fs_usage.cpp
-    device_usage.cpp
-    mount_table.cpp
-    scoped_fd.cpp
-    buffer_result.cpp
-    sensor_property_helpers.cpp
-    volume_sensor_object.cpp
-    device_sensor_object.cpp
-    bcachefs_sensor_container.cpp
+    usagetype.cpp
+    fsusage.cpp
+    deviceusage.cpp
+    mounttable.cpp
+    scopedfd.cpp
+    bufferresult.cpp
+    sensorpropertyhelpers.cpp
+    volumesensorobject.cpp
+    devicesensorobject.cpp
+    bcachefssensorcontainer.cpp
 )
 # bcachefs ioctl 头文件只由 C 桥接层需要；若加到 C++ 目标上，
 # fs/debug/debug.h 会劫持 STL 的 <debug/debug.h>。
