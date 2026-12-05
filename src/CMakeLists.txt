@@ -15,6 +15,10 @@ target_sources(bcachefs_ksystemstats_plugin PRIVATE FILE_SET CXX_MODULES FILES
     mount_table.cpp
     scoped_fd.cpp
     buffer_result.cpp
+    sensor_property_helpers.cpp
+    volume_sensor_object.cpp
+    device_sensor_object.cpp
+    bcachefs_sensor_container.cpp
 )
 # bcachefs ioctl 头文件只由 C 桥接层需要；若加到 C++ 目标上，
 # fs/debug/debug.h 会劫持 STL 的 <debug/debug.h>。
