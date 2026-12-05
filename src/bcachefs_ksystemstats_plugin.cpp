@@ -16,7 +16,7 @@ class Bcachefs_KSystemStats_Plugin : public SensorPlugin {
                                           const QVariantList& args)
         : SensorPlugin(parent, args),
           m_container(new BcachefsSensorContainer(this)) {
-        m_container->refresh();
+        update();
     }
 
     void update() override { m_container->refresh(); }

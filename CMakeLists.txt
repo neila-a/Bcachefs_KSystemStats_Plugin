@@ -31,10 +31,12 @@ endif()
 find_package(Qt6 REQUIRED COMPONENTS Core)
 qt_standard_project_setup(REQUIRES 6.10)
 find_package(KF6CoreAddons REQUIRED)
+find_package(KF6I18n REQUIRED)
 find_package(KSysGuard REQUIRED)
 
 # kcoreaddons_add_plugin 需要 CMAKE_LIBRARY_OUTPUT_DIRECTORY（通常由
 # KDECMakeSettings 设置），此处显式指定以满足宏的要求。
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
+add_subdirectory(po)
 add_subdirectory(src)

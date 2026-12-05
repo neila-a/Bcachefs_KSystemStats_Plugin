@@ -1,0 +1,95 @@
+# This file is distributed under the same license as the PACKAGE package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bcachefs_ksystemstats_plugin 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/neila-a/"
+"Bcachefs_KSystemStats_Plugin/issues\n"
+"POT-Creation-Date: 2026-12-05 16:39+0800\n"
+"PO-Revision-Date: 2026-12-05 16:40+0800\n"
+"Last-Translator: Neil Alen <neilaspace@outlook.com>\n"
+"Language-Team: Neil Alen <neilaspace@outlook.com>\n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bcachefssensorcontainer.cpp:42
+msgid "Bcachefs"
+msgstr "Bcachefs"
+
+#: devicesensorobject.cpp:40
+msgid "Device"
+msgstr "设备"
+
+#: devicesensorobject.cpp:41 volumesensorobject.cpp:42
+msgid "Used"
+msgstr "已用"
+
+#: devicesensorobject.cpp:48
+msgid "Capacity"
+msgstr "容量"
+
+#: devicesensorobject.cpp:54 devicesensorobject.cpp:61
+msgid "%1 Percentage"
+msgstr "%1 占比"
+
+#: devicesensorobject.cpp:56
+msgid "%1 fragmented"
+msgstr "%1 碎片"
+
+#: devicesensorobject.cpp:63 volumesensorobject.cpp:46
+msgid "Free"
+msgstr "空闲"
+
+#: devicesensorobject.cpp:64
+msgid "Journal"
+msgstr "日志"
+
+#: devicesensorobject.cpp:65
+msgid "B-tree"
+msgstr "B 树"
+
+#: devicesensorobject.cpp:66
+msgid "User"
+msgstr "用户数据"
+
+#: devicesensorobject.cpp:67 volumesensorobject.cpp:51
+msgid "Cached"
+msgstr "缓存"
+
+#: devicesensorobject.cpp:68
+msgid "Need discard"
+msgstr "待丢弃"
+
+#: devicesensorobject.cpp:72
+msgid "%1 (device_%2)"
+msgstr "%1（设备_%2）"
+
+#: deviceusage.cpp:83
+msgid "(no label)"
+msgstr "（无标签）"
+
+#: volumesensorobject.cpp:39
+msgid "Size"
+msgstr "大小"
+
+#: volumesensorobject.cpp:44
+msgid "Used Percentage"
+msgstr "已用占比"
+
+#: volumesensorobject.cpp:48
+msgid "Free Percentage"
+msgstr "空闲占比"
+
+#: volumesensorobject.cpp:53
+msgid "Cached Percentage"
+msgstr "缓存占比"
+
+#: volumesensorobject.cpp:56
+msgid "Pending reconcile"
+msgstr "待协调"
+
+#: volumesensorobject.cpp:59
+msgid "Pending reconcile Percentage"
+msgstr "待协调占比"

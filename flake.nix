@@ -28,6 +28,7 @@
                 buildInputs = with pkgs.kdePackages; [
                     qtbase
                     kcoreaddons
+                    ki18n
                     ksystemstats
                 ];
             in
@@ -54,6 +55,7 @@
                             ninja
                             pkg-config
                             clang-tools
+                            gettext
                             qt6.wrapQtAppsHook
                         ];
                         inherit buildInputs;

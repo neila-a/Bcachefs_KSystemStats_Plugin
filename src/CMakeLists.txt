@@ -20,6 +20,9 @@ target_sources(bcachefs_ksystemstats_plugin PRIVATE FILE_SET CXX_MODULES FILES
     devicesensorobject.cpp
     bcachefssensorcontainer.cpp
 )
+target_compile_definitions(bcachefs_ksystemstats_plugin PRIVATE
+    TRANSLATION_DOMAIN="${PROJECT_NAME}"
+)
 # bcachefs ioctl 头文件只由 C 桥接层需要；若加到 C++ 目标上，
 # fs/debug/debug.h 会劫持 STL 的 <debug/debug.h>。
 target_compile_options(bcachefs_ksystemstats_plugin PRIVATE
@@ -30,5 +33,6 @@ target_link_libraries(bcachefs_ksystemstats_plugin
     PRIVATE
         Qt6::Core
         KF6::CoreAddons
+        KF6::I18n
         KSysGuard::SystemStats
 )

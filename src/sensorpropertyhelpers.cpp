@@ -23,10 +23,7 @@ export SensorProperty* addBytesProperty(SensorObject* object,
                                         SensorProperty* maxProperty = nullptr) {
     auto* property = new SensorProperty(id, name, object);
     property->setUnit(KSysGuard::UnitByte);
-    QT_WARNING_PUSH
-    QT_WARNING_DISABLE_DEPRECATED
     property->setVariantType(static_cast<QVariant::Type>(QMetaType::ULongLong));
-    QT_WARNING_POP
     property->setShortName(name);
     if (maxProperty)
         property->setMax(maxProperty);

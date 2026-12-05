@@ -10,7 +10,7 @@ module;
 #include <QString>
 #include <QVariant>
 
-#include <cstdint>
+#include <KLocalizedString>
 
 export module VolumeSensorObject;
 
@@ -36,26 +36,27 @@ VolumeSensorObject::VolumeSensorObject(const QString& mountpoint,
                                        SensorContainer* parent)
     : SensorObject(idForMountpoint(mountpoint), mountpoint, parent) {
     SensorProperty* size = addBytesProperty(
-        this, m_fields, QStringLiteral("size"), QStringLiteral("Size"));
-    SensorProperty* used = addBytesProperty(
-        this, m_fields, QStringLiteral("used"), QStringLiteral("Used"), size);
+        this, m_fields, QStringLiteral("size"), i18n("Size"));
+    SensorProperty* used = addBytesProperty(this, m_fields,
+                                            QStringLiteral("used"),
+                                            i18n("Used"), size);
     addPercentageProperty(this, m_fields, QStringLiteral("usedPercent"),
-                          QStringLiteral("Used Percentage"), used);
+                          i18n("Used Percentage"), used);
     SensorProperty* free = addBytesProperty(
-        this, m_fields, QStringLiteral("free"), QStringLiteral("Free"), size);
+        this, m_fields, QStringLiteral("free"), i18n("Free"), size);
     addPercentageProperty(this, m_fields, QStringLiteral("freePercent"),
-                          QStringLiteral("Free Percentage"), free);
+                          i18n("Free Percentage"), free);
     SensorProperty* cached =
         addBytesProperty(this, m_fields, QStringLiteral("cached"),
-                         QStringLiteral("Cached"), size);
+                         i18n("Cached"), size);
     addPercentageProperty(this, m_fields, QStringLiteral("cachedPercent"),
-                          QStringLiteral("Cached Percentage"), cached);
+                          i18n("Cached Percentage"), cached);
     SensorProperty* pending =
         addBytesProperty(this, m_fields, QStringLiteral("pendingReconcile"),
-                         QStringLiteral("Pending reconcile"), size);
-    addPercentageProperty(
-        this, m_fields, QStringLiteral("pendingReconcilePercent"),
-        QStringLiteral("Pending reconcile Percentage"), pending);
+                         i18n("Pending reconcile"), size);
+    addPercentageProperty(this, m_fields,
+                          QStringLiteral("pendingReconcilePercent"),
+                          i18n("Pending reconcile Percentage"), pending);
 }
 
 void VolumeSensorObject::update(const FsUsage& usage) {

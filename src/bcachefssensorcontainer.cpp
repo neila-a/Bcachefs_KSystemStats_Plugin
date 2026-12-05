@@ -9,6 +9,8 @@ module;
 #include <QSet>
 #include <QString>
 
+#include <KLocalizedString>
+
 #include <cstdint>
 #include <fcntl.h>
 
@@ -37,8 +39,8 @@ export struct VolumeSensors {
 export class BcachefsSensorContainer : public SensorContainer {
   public:
     explicit BcachefsSensorContainer(SensorPlugin* parent)
-        : SensorContainer(QStringLiteral("bcachefs"),
-                          QStringLiteral("Bcachefs"), parent) {}
+        : SensorContainer(QStringLiteral("bcachefs"), i18n("Bcachefs"),
+                          parent) {}
 
     void refresh();
 

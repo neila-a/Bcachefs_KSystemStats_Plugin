@@ -5,6 +5,9 @@ module;
 #include <QFileInfo>
 #include <QIODevice>
 #include <QString>
+
+#include <KLocalizedString>
+
 #include <algorithm>
 #include <cerrno>
 #include <cstdint>
@@ -77,7 +80,7 @@ export struct DeviceUsage {
             labelFile.close();
         }
         if (label.isEmpty() || label == QStringLiteral("none"))
-            label = QStringLiteral("(no label)");
+            label = i18n("(no label)");
         capacity = sectorsToBytes(usage->nr_buckets * usage->bucket_size);
 
         uint64_t usedBuckets = 0;
