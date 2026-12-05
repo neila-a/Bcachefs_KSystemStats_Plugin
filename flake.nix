@@ -33,7 +33,7 @@
             in
             {
                 packages = rec {
-                    bcachefs_ksystemstats_plugin = pkgs.stdenv.mkDerivation {
+                    bcachefs_ksystemstats_plugin = pkgs.clangStdenv.mkDerivation {
                         pname = "bcachefs_ksystemstats_plugin";
                         version = "0.1.0";
                         src = ./.;
@@ -42,6 +42,7 @@
                             cmake
                             ninja
                             pkg-config
+                            clang-tools
                             qt6.wrapQtAppsHook
                         ];
                         inherit buildInputs;
@@ -50,6 +51,7 @@
                             "-DCMAKE_BUILD_TYPE=Release"
                             "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
                             "-DBCACHEFS_TOOLS_DIR=${bcachefs-tools}"
+                            "-DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS=${pkgs.clang-tools}/bin/clang-scan-deps"
                         ];
 
                         meta = {
@@ -61,11 +63,12 @@
                     default = bcachefs_ksystemstats_plugin;
                 };
 
-                devShells.default = pkgs.mkShell {
+                devShells.default = (pkgs.mkShell.override { stdenv = pkgs.clangStdenv; }) {
                     packages = with pkgs; [
                         cmake
                         ninja
                         pkg-config
+                        clang-tools
                         kdePackages.kde-dev-scripts
                     ] ++ buildInputs;
 

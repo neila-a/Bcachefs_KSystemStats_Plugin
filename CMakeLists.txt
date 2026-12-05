@@ -27,8 +27,6 @@ set(BCACHEFS_TOOLS_DIR "" CACHE PATH "bcachefs-tools src")
 if(NOT BCACHEFS_TOOLS_DIR AND DEFINED ENV{BCACHEFS_TOOLS_DIR})
     set(BCACHEFS_TOOLS_DIR "$ENV{BCACHEFS_TOOLS_DIR}" CACHE PATH "bcachefs-tools src" FORCE)
 endif()
-# 本插件不使用 C++ 模块；关闭 GCC 16 的模块依赖扫描，避免含非 ASCII 路径的 #include 在扫描阶段失败。
-set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 find_package(Qt6 REQUIRED COMPONENTS Core)
 qt_standard_project_setup(REQUIRES 6.10)

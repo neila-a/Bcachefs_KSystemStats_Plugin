@@ -15,12 +15,14 @@ endif()
 
 add_executable(bkp_test
     test.cpp
-    usage_type.cpp
     device_usage.cpp
     fs_usage.cpp
     mount_table.cpp
     scoped_fd.cpp
     bcachefs_ioctl_bridge.c
+)
+target_sources(bkp_test
+    PRIVATE FILE_SET CXX_MODULES FILES usage_type.cpp
 )
 # bcachefs ioctl 头文件只由 C 桥接层需要；若加到 C++ 目标上，
 # fs/debug/debug.h 会劫持 STL 的 <debug/debug.h>。

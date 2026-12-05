@@ -105,6 +105,13 @@ std::expected<DeviceUsage, int> DeviceUsage::query(int fd, uint64_t index,
     return out;
 }
 
+QDebug& operator<<(QDebug& debug, const UsageType& usage) {
+    QDebugStateSaver saver(debug);
+    debug.nospace() << "data=" << static_cast<qulonglong>(usage.data())
+        << " fragmented=" << static_cast<qulonglong>(usage.fragmented());
+    return debug;
+}
+
 QDebug& operator<<(QDebug& debug, const DeviceUsage& device) {
     QDebugStateSaver saver(debug);
     debug.nospace()

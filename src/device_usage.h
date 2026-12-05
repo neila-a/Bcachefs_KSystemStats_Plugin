@@ -6,7 +6,7 @@
 #include <QDebug>
 #include <QString>
 
-#include "usage_type.h"
+import UsageType;
 
 class DeviceUsage {
 public:
