@@ -1,10 +1,10 @@
 module;
 
-#include <mntent.h>
-#include <cstring>
 #include <QDir>
 #include <QHash>
 #include <QString>
+#include <cstring>
+#include <mntent.h>
 
 export module MountTable;
 
@@ -12,15 +12,15 @@ int getPathLength(const QString& path) {
     return path.split(QDir::separator()).length();
 }
 
-export class MountTable : public QHash<QString, QString> {
-public:
-    MountTable()
-        : m_handle(setmntent("/proc/mounts", "r")) {
-        if (!m_handle)
+export struct MountTable : public QHash<QString, QString> {
+    MountTable() {
+        FILE* handle = setmntent("/proc/mounts", "r");
+        if (!handle)
             return;
 
+        valid = true;
         mntent* entry = nullptr;
-        while ((entry = getmntent(m_handle)) != nullptr) {
+        while ((entry = getmntent(handle)) != nullptr) {
             if (strcmp(entry->mnt_type, "bcachefs") != 0)
                 continue;
 
@@ -36,14 +36,8 @@ public:
             if (getPathLength(*it) > getPathLength(mountpoint))
                 insert(device, mountpoint);
         }
-    }
-    ~MountTable() {
-        if (m_handle)
-            endmntent(m_handle);
+        endmntent(handle);
     }
 
-    bool isValid() const { return m_handle != nullptr; }
-
-private:
-    FILE* m_handle = nullptr;
+    bool valid = false;
 };

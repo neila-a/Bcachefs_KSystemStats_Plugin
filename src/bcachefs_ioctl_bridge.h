@@ -64,12 +64,12 @@ struct bcachefs_io_bridge_dev_usage_v2 {
     uint64_t nr_buckets;
 };
 
-int bcachefs_ioctl_get_fs_sysfs_path(int fd,
-    struct bcachefs_io_bridge_fs_sysfs_path *path);
-int bcachefs_ioctl_query_accounting_v2(int fd,
-    struct bcachefs_io_bridge_query_accounting_v2 *arg);
-int bcachefs_ioctl_query_dev_usage_v2(int fd,
-    struct bcachefs_io_bridge_dev_usage_v2 *arg);
+int bcachefs_ioctl_get_fs_sysfs_path(
+    int fd, struct bcachefs_io_bridge_fs_sysfs_path* path);
+int bcachefs_ioctl_query_accounting_v2(
+    int fd, struct bcachefs_io_bridge_query_accounting_v2* arg);
+int bcachefs_ioctl_query_dev_usage_v2(
+    int fd, struct bcachefs_io_bridge_dev_usage_v2* arg);
 
 #ifdef __cplusplus
 }
