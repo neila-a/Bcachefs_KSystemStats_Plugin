@@ -154,5 +154,7 @@ export struct FsUsage {
 
             offset += entryBytes;
         }
+        delete base;
+        delete arg;
     }
 };

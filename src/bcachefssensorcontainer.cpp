@@ -70,9 +70,8 @@ void BcachefsSensorContainer::refresh() {
 
         auto volumeIt = m_volumes.find(mountpoint);
         if (volumeIt == m_volumes.end()) {
-            VolumeSensors volume;
-            volume.mountpoint = mountpoint;
-            volume.object = new VolumeSensorObject(mountpoint, this);
+            VolumeSensors volume = {mountpoint,
+                                    new VolumeSensorObject(mountpoint, this)};
             volumeIt = m_volumes.insert(mountpoint, volume);
         }
         VolumeSensors& volume = *volumeIt;
@@ -93,12 +92,12 @@ void BcachefsSensorContainer::refresh() {
             activeDevices.insert(info.index);
             auto deviceIt = volume.devices.find(info.index);
             if (deviceIt == volume.devices.end()) {
-                DeviceSensors device;
-                device.index = info.index;
-                device.object = new DeviceSensorObject(
-                    volume.object->id() + QStringLiteral("/device_") +
-                        QString::number(info.index),
-                    info.index, this);
+                DeviceSensors device = {
+                    info.index,
+                    new DeviceSensorObject(volume.object->id() +
+                                               QStringLiteral("/device_") +
+                                               QString::number(info.index),
+                                           info.index, this)};
                 deviceIt = volume.devices.insert(info.index, device);
             }
             deviceIt.value().object->update(info);

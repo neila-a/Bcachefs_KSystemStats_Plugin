@@ -6,6 +6,7 @@ module;
 #include <ksysguard/systemstats/SensorObject.h>
 #include <ksysguard/systemstats/SensorProperty.h>
 
+#include <QCryptographicHash>
 #include <QHash>
 #include <QString>
 #include <QVariant>
@@ -26,29 +27,32 @@ export class VolumeSensorObject : public SensorObjectWithHelpers {
 
     void update(const FsUsage& usage);
 
-    static QString idForMountpoint(const QString& mountpoint);
-
   private:
     QHash<QString, SensorProperty*> m_fields;
 };
 
 VolumeSensorObject::VolumeSensorObject(const QString& mountpoint,
                                        SensorContainer* parent)
-    : SensorObjectWithHelpers(idForMountpoint(mountpoint), mountpoint, parent) {
+    : SensorObjectWithHelpers(QString::number(qHash(mountpoint), 36),
+                              mountpoint, parent) {
     SensorProperty* size =
         addBytesProperty(m_fields, QStringLiteral("size"), i18n("Size"));
+
     SensorProperty* used =
         addBytesProperty(m_fields, QStringLiteral("used"), i18n("Used"), size);
     addPercentageProperty(m_fields, QStringLiteral("usedPercent"),
                           i18n("Used Percentage"), used);
+
     SensorProperty* free =
         addBytesProperty(m_fields, QStringLiteral("free"), i18n("Free"), size);
     addPercentageProperty(m_fields, QStringLiteral("freePercent"),
                           i18n("Free Percentage"), free);
+
     SensorProperty* cached = addBytesProperty(
         m_fields, QStringLiteral("cached"), i18n("Cached"), size);
     addPercentageProperty(m_fields, QStringLiteral("cachedPercent"),
                           i18n("Cached Percentage"), cached);
+
     SensorProperty* pending =
         addBytesProperty(m_fields, QStringLiteral("pendingReconcile"),
                          i18n("Pending reconcile"), size);
@@ -59,32 +63,12 @@ VolumeSensorObject::VolumeSensorObject(const QString& mountpoint,
 }
 
 void VolumeSensorObject::update(const FsUsage& usage) {
-    setBytes(m_fields.value(QStringLiteral("size")), usage.size);
-    setBytes(m_fields.value(QStringLiteral("used")), usage.used);
-    setBytes(m_fields.value(QStringLiteral("free")), usage.free);
-    setBytes(m_fields.value(QStringLiteral("cached")), usage.cached);
-    setBytes(m_fields.value(QStringLiteral("pendingReconcile")),
-             usage.pendingReconcile);
-}
+#define setByte(field)                                                         \
+    setBytes(m_fields.value(QStringLiteral(#field)), usage.field)
 
-QString VolumeSensorObject::idForMountpoint(const QString& mountpoint) {
-    QString id;
-    bool afterSlash = true;
-    for (const QChar ch : mountpoint) {
-        if (ch == QLatin1Char('/')) {
-            afterSlash = true;
-            continue;
-        }
-        if (afterSlash && !id.isEmpty())
-            id.append(QLatin1Char('_'));
-        afterSlash = false;
-        if (ch.isLetterOrNumber() || ch == QLatin1Char('_') ||
-            ch == QLatin1Char('-'))
-            id.append(ch);
-        else
-            id.append(QLatin1Char('_'));
-    }
-    if (id.isEmpty())
-        id = QStringLiteral("root");
-    return id;
+    setByte(size);
+    setByte(used);
+    setByte(free);
+    setByte(cached);
+    setByte(pendingReconcile);
 }

@@ -29,10 +29,12 @@ BufferResult queryDevUsage(int fd, uint64_t dev) {
     arg->flags = BCACHEFS_IOCTL_BRIDGE_BY_INDEX;
     arg->nr_data_types = static_cast<uint8_t>(TypeCount);
 
-    if (bcachefs_ioctl_query_dev_usage_v2(fd, arg) == 0)
+    if (bcachefs_ioctl_query_dev_usage_v2(fd, arg) == 0) {
         return {std::move(bytes), 0};
+    }
 
     return {{}, -errno};
+    // arg 是 bytes 的访问器，无需 delete
 }
 
 bool dataTypeIsEmpty(uint32_t type) {
@@ -107,6 +109,9 @@ export struct DeviceUsage {
         user = usageFor(BCACHEFS_IOCTL_BRIDGE_DATA_USER);
         cached = usageFor(BCACHEFS_IOCTL_BRIDGE_DATA_CACHED);
         needDiscard = usageFor(BCACHEFS_IOCTL_BRIDGE_DATA_NEED_DISCARD);
+
+        delete usage;
+        delete types;
     }
 
     QString label;

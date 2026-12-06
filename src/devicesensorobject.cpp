@@ -35,8 +35,8 @@ export class DeviceSensorObject : public SensorObjectWithHelpers {
 
 DeviceSensorObject::DeviceSensorObject(const QString& id, uint64_t index,
                                        SensorContainer* parent)
-    : SensorObjectWithHelpers(id, QStringLiteral("device_") + QString::number(index),
-                   parent),
+    : SensorObjectWithHelpers(
+          id, QStringLiteral("device_") + QString::number(index), parent),
       m_dev(new SensorProperty(QStringLiteral("dev"), i18n("Device"), this)),
       m_usePercent(
           new SensorProperty(QStringLiteral("used"), i18n("Used"), this)) {
@@ -73,10 +73,15 @@ void DeviceSensorObject::update(const DeviceUsage& info) {
     m_dev->setValue(info.dev);
     setBytes(m_usePercent, info.usePercent);
     setBytes(m_fields.value(QStringLiteral("capacity")), info.capacity);
-    setUsage(m_fields, QStringLiteral("free"), info.free);
-    setUsage(m_fields, QStringLiteral("journal"), info.journal);
-    setUsage(m_fields, QStringLiteral("btree"), info.btree);
-    setUsage(m_fields, QStringLiteral("user"), info.user);
-    setUsage(m_fields, QStringLiteral("cached"), info.cached);
-    setUsage(m_fields, QStringLiteral("needDiscard"), info.needDiscard);
+
+
+#define setUsages(field)                                                         \
+    setUsage(m_fields, QStringLiteral(#field), info.field)
+
+    setUsages(free);
+    setUsages(journal);
+    setUsages(btree);
+    setUsages(user);
+    setUsages(cached);
+    setUsages(needDiscard);
 }
