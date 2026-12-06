@@ -109,9 +109,6 @@ export struct DeviceUsage {
         user = usageFor(BCACHEFS_IOCTL_BRIDGE_DATA_USER);
         cached = usageFor(BCACHEFS_IOCTL_BRIDGE_DATA_CACHED);
         needDiscard = usageFor(BCACHEFS_IOCTL_BRIDGE_DATA_NEED_DISCARD);
-
-        delete usage;
-        delete types;
     }
 
     QString label;

@@ -35,10 +35,8 @@ export struct MountTable : public QHash<QString, QString> {
             // （主要用于处理 /nix/store）。
             if (getPathLength(*it) > getPathLength(mountpoint))
                 insert(device, mountpoint);
-            delete entry;
         }
         endmntent(handle);
-        delete handle;
     }
 
     bool valid = false;
