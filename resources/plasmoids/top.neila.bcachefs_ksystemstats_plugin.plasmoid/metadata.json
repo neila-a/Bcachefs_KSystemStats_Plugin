@@ -1,0 +1,30 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "top.neila.bcachefs_ksystemstats_plugin.plasmoid",
+        "Authors": [
+            {
+                "Name": "Neila",
+                "AvatarUrl": "https://neila.top/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ficon.12dkp0fvokreb.jpg&w=384&q=75",
+                "Website": "https://neila.top",
+                "EMail": "neilaspace@outlook.com"
+            }
+        ],
+        "Name": "Bcachefs Usage",
+        "Name[zh_CN]": "Bcachefs 使用",
+        "Description": "An applet that monitors Bcachefs filesystem usage",
+        "Description[zh_CN]": "显示 Bcachefs 文件系统使用情况的系统监视小部件",
+        "Icon": "preferences-system-disks",
+        "License": "GPL-3.0-or-later",
+        "Category": "System Information",
+        "FormFactors": [
+            "desktop"
+        ],
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.systemmonitor"
+    ],
+    "X-Plasma-RootPath": "org.kde.plasma.systemmonitor"
+}
